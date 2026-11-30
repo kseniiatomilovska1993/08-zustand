@@ -1,3 +1,4 @@
+import axios from 'axios';
 import type { AxiosResponse } from 'axios';
 import type {
   CreateNoteParams,
@@ -5,7 +6,13 @@ import type {
   FetchNotesResponse,
   Note,
 } from '@/types/note';
-import { notehubApi } from './api';
+
+const notehubApi = axios.create({
+  baseURL: 'https://notehub-public.goit.study/api',
+  headers: {
+    Authorization: `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
+  },
+});
 
 export const fetchNotes = async ({
   page,
